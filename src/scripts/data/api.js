@@ -5,12 +5,21 @@ const ENDPOINTS = {
   LOGIN: `${API_CONFIG.BASE_URL}/login`,
   LIST_QUESTIONS: `${API_CONFIG.BASE_URL}/analysis-questions`,
   LIST_TOPICS: `${API_CONFIG.BASE_URL}/topics`,
+  LEARNING_OBJECTIVES: (topicId) =>
+    `${API_CONFIG.BASE_URL}/topics/learning-objectives/${topicId}`,
   DELETE_QUESTION: (id) => `${API_CONFIG.BASE_URL}/questions/${id}`,
   QUESTIONS: `${API_CONFIG.BASE_URL}/questions`,
   QUESTION_DETAIL: (id) => `${API_CONFIG.BASE_URL}/questions/${id}`,
   AUGMENTED_QUESTION: (id) => `${API_CONFIG.BASE_URL}/augment/${id}`,
   ROOMS: `${API_CONFIG.BASE_URL}/rooms`,
   DELETE_ROOM: (id) => `${API_CONFIG.BASE_URL}/rooms/${id}`,
+  ROOM_DETAIL: (id) => `${API_CONFIG.BASE_URL}/rooms/${id}`,
+  ROOM_STATUS: (id) => `${API_CONFIG.BASE_URL}/rooms-status/${id}`,
+  REPORT_OVERVIEW: (id) => `${API_CONFIG.BASE_URL}/report-overview/${id}`,
+  REPORT_QUESTIONS: (id) => `${API_CONFIG.BASE_URL}/report-questions/${id}`,
+  REPORT_STUDENTS: (id) => `${API_CONFIG.BASE_URL}/report-students/${id}`,
+  KICK_STUDENT: (roomId, studentId) =>
+    `${API_CONFIG.BASE_URL}/rooms/${roomId}/participants/${studentId}`,
 };
 
 export async function loginUser({ email, password }) {
@@ -74,6 +83,21 @@ export async function getTopics(params = {}) {
   const responseJson = await response.json();
   if (!response.ok)
     throw new Error(responseJson.message || "Gagal memuat topik");
+
+  return responseJson;
+}
+
+export async function getLearningObjectives(topicId) {
+  const response = await fetch(ENDPOINTS.LEARNING_OBJECTIVES(topicId), {
+    method: "GET",
+    headers: { Authorization: `Bearer ${getAccessToken()}` },
+  });
+
+  const responseJson = await response.json();
+  if (!response.ok)
+    throw new Error(
+      responseJson.message || "Gagal memuat Capaian Pembelajaran"
+    );
 
   return responseJson;
 }
@@ -148,7 +172,6 @@ export async function updateQuestion(id, formData) {
   return responseJson;
 }
 
-
 export async function augmentQuestion(questionId, targetLevel) {
   const response = await fetch(`${ENDPOINTS.AUGMENTED_QUESTION(questionId)}`, {
     method: "POST",
@@ -206,5 +229,76 @@ export async function deleteRoom(id) {
   const responseJson = await response.json();
   if (!response.ok)
     throw new Error(responseJson.message || "Gagal menghapus room");
+  return responseJson;
+}
+
+
+export async function getRoomDetail(id) {
+  const response = await fetch(ENDPOINTS.ROOM_DETAIL(id), {
+    method: "GET",
+    headers: { Authorization: `Bearer ${getAccessToken()}` },
+  });
+  const responseJson = await response.json();
+  if (!response.ok)
+    throw new Error(responseJson.message || "Gagal memuat detail room");
+  return responseJson;
+}
+
+export async function updateRoomStatus(id, status) {
+  const response = await fetch(ENDPOINTS.ROOM_STATUS(id), {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${getAccessToken()}`,
+    },
+    body: JSON.stringify({ status }),
+  });
+  const responseJson = await response.json();
+  if (!response.ok)
+    throw new Error(responseJson.message || "Gagal update status");
+  return responseJson;
+}
+
+export async function getReportOverview(roomId) {
+  const response = await fetch(ENDPOINTS.REPORT_OVERVIEW(roomId), {
+    method: "GET",
+    headers: { Authorization: `Bearer ${getAccessToken()}` },
+  });
+  const responseJson = await response.json();
+  if (!response.ok)
+    throw new Error(responseJson.message || "Gagal load report overview");
+  return responseJson;
+}
+
+export async function getReportQuestions(roomId) {
+  const response = await fetch(ENDPOINTS.REPORT_QUESTIONS(roomId), {
+    method: "GET",
+    headers: { Authorization: `Bearer ${getAccessToken()}` },
+  });
+  const responseJson = await response.json();
+  if (!response.ok)
+    throw new Error(responseJson.message || "Gagal load analisis soal");
+  return responseJson;
+}
+
+export async function getReportStudents(roomId) {
+  const response = await fetch(ENDPOINTS.REPORT_STUDENTS(roomId), {
+    method: "GET",
+    headers: { Authorization: `Bearer ${getAccessToken()}` },
+  });
+  const responseJson = await response.json();
+  if (!response.ok)
+    throw new Error(responseJson.message || "Gagal load daftar siswa");
+  return responseJson;
+}
+
+export async function kickStudent(roomId, studentId) {
+  const response = await fetch(ENDPOINTS.KICK_STUDENT(roomId, studentId), {
+    method: "DELETE",
+    headers: { Authorization: `Bearer ${getAccessToken()}` },
+  });
+  const responseJson = await response.json();
+  if (!response.ok)
+    throw new Error(responseJson.message || "Gagal menghapus peserta");
   return responseJson;
 }

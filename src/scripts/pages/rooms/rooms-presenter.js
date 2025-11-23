@@ -184,21 +184,32 @@ class RoomsPresenter {
     const qCount = document.getElementById("input-question-count").value;
     const mechanism = document.getElementById("input-mechanism").value;
 
+    let topicIds = this._createState.topic_ids;
     // Validasi Sederhana
     if (!name) {
       Swal.fire("Validasi", "Nama room harus diisi", "warning");
       return;
     }
     if (
-      this._createState.topic_ids.length === 0 &&
-      mechanism === "rule_based"
+      (mechanism === "rule_based" ||
+        mechanism === "random" ||
+        mechanism === "static") &&
+      topicIds.length === 0
     ) {
-      Swal.fire(
-        "Validasi",
-        "Pilih minimal 1 topik untuk Rule Based",
-        "warning"
-      );
-      return;
+      const result = await Swal.fire({
+        title: "Semua Topik Dipilih?",
+        text: `Anda tidak memilih topik spesifik. Sistem akan menggunakan SEMUA TOPIK dari Kelas ${this._createState.class_level} sebagai basis soal. Lanjutkan?`,
+        icon: "info",
+        showCancelButton: true,
+        confirmButtonColor: "#0d6efd",
+        cancelButtonColor: "#6c757d",
+        confirmButtonText: "Ya, Lanjutkan",
+        cancelButtonText: "Pilih Topik Dulu",
+      });
+
+      if (!result.isConfirmed) {
+        return; // Batal submit, user mau pilih topik dulu
+      }
     }
 
     // Payload JSON sesuai request
@@ -262,18 +273,21 @@ class RoomsPresenter {
   _attachItemListeners() {
     const container = document.getElementById("rooms-list-container");
 
-    // 1. Copy Keypass Logic
     const keypassBoxes = container.querySelectorAll(".keypass-box");
     keypassBoxes.forEach((box) => {
       box.addEventListener("click", () => {
         const key = box.dataset.keypass;
+        const icon = box.querySelector("i");
+        const originalIconClass = "bi bi-copy ms-2 text-muted";
+
         navigator.clipboard.writeText(key).then(() => {
-          // Simple Toast / Feedback
-          const originalHTML = box.innerHTML;
-          box.innerHTML = `<div class="text-success fw-bold" style="font-size: 1.2rem;"><i class="bi bi-check-lg"></i> Tersalin!</div>`;
+          icon.className = "bi bi-check-lg ms-2 text-success";
+          icon.style.transition = "transform 0.2s";
+          icon.style.transform = "scale(1.3)";
           setTimeout(() => {
-            box.innerHTML = originalHTML;
-          }, 1000);
+            icon.className = originalIconClass;
+            icon.style.transform = "scale(1)";
+          }, 1500);
         });
       });
     });

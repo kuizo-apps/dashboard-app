@@ -632,7 +632,7 @@ export const createQuestionFormTemplate = () => `
       </div>
 
       <div id="selectTopicWrapper">
-        <select name="topic_id" id="topic_id" class="form-control">
+        <select name="topic_id" id="topic_id" class="form-control" required>
           <option value="">-- Pilih Topik --</option>
         </select>
       </div>
@@ -641,11 +641,32 @@ export const createQuestionFormTemplate = () => `
         <input type="text" name="topic_name" id="topic_name" class="form-control" placeholder="Masukkan nama topik baru...">
       </div>
     </div>
+
+    <div class="form-group lo-group mt-3" id="lo-section-container">
+      <div class="flex-between">
+        <label>Capaian Pembelajaran (CP)</label>
+        <div class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" id="toggleNewLO">
+          <label class="form-check-label text-sm" for="toggleNewLO">Buat CP Baru</label>
+        </div>
+      </div>
+
+      <div id="selectLOWrapper">
+        <select name="learning_objective_id" id="learning_objective_id" class="form-control" disabled>
+          <option value="">-- Pilih Topik Terlebih Dahulu --</option>
+        </select>
+        <small class="text-secondary text-xs">*Pilih topik untuk memuat daftar CP</small>
+      </div>
+
+      <div id="newLOWrapper" style="display: none;">
+        <textarea name="learning_objective_text" id="learning_objective_text" class="form-control" rows="2" placeholder="Tuliskan narasi Capaian Pembelajaran baru..."></textarea>
+      </div>
+    </div>
+
   </div>
 
   <div class="form-section">
     <h3 class="section-title"><i class="bi bi-file-earmark-text"></i> Konten Soal</h3>
-
     <div class="form-group">
       <label>Gambar Soal (Opsional)</label>
       
@@ -892,3 +913,311 @@ export const createAddRoomModalTemplate = (topics = [], defaultClass = 11) => `
   </div>
 </div>
 `;
+
+export const createRoomHeaderTemplate = (room) => {
+  let statusBadge = "";
+  if (room.status === "persiapan")
+    statusBadge =
+      '<span class="badge badge-warning"><i class="bi bi-hourglass-split"></i> Persiapan</span>';
+  else if (room.status === "berlangsung")
+    statusBadge =
+      '<span class="badge badge-success"><i class="bi bi-broadcast"></i> Sedang Berlangsung</span>';
+  else
+    statusBadge =
+      '<span class="badge badge-secondary"><i class="bi bi-check-all"></i> Selesai</span>';
+
+  return `
+  <div class="room-detail-header card-box mb-4">
+    <div class="header-top flex-between mb-3">
+      <div>
+        <h2 class="room-title-lg">${room.name}</h2>
+        <div class="room-meta-row">
+            <span class="text-secondary"><i class="bi bi-calendar3"></i> ${showFormattedDate(
+              room.created_at
+            )}</span>
+            <span class="divider-dot">•</span>
+            <span class="text-primary fw-bold">${
+              room.subjects?.name || "Biologi"
+            }</span>
+        </div>
+      </div>
+      <div class="room-actions">
+        ${statusBadge}
+        <div class="dropdown-status">
+            <button class="btn-icon-text btn-outline-primary" id="btn-change-status">
+                <i class="bi bi-gear"></i> Ubah Status
+            </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-stats-grid">
+        <div class="stat-box">
+            <label>Kode Akses</label>
+            <div class="keypass-lg" title="Klik Salin" data-keypass="${
+              room.keypass
+            }">${room.keypass} <i class="bi bi-copy"></i></div>
+        </div>
+        <div class="stat-box">
+            <label>Peserta</label>
+            <div class="stat-val">${
+              room.total_participants || 0
+            } <small>Siswa</small></div>
+        </div>
+        <div class="stat-box">
+            <label>Soal</label>
+            <div class="stat-val">${
+              room.total_questions_generated || room.question_count
+            } <small>Butir</small></div>
+        </div>
+        <div class="stat-box">
+            <label>Mekanisme</label>
+            <div class="stat-val text-cap">${room.assessment_mechanism}</div>
+        </div>
+    </div>
+  </div>
+
+  <div class="room-tabs-container mb-4">
+    <button class="tab-link active" data-tab="summary"><i class="bi bi-pie-chart"></i> Ringkasan</button>
+    <button class="tab-link" data-tab="questions"><i class="bi bi-list-check"></i> Analisis Soal</button>
+    <button class="tab-link" data-tab="students"><i class="bi bi-people"></i> Daftar Siswa</button>
+  </div>
+  
+  <div id="tab-content-area">
+    <div class="loader">Memuat data...</div>
+  </div>
+  `;
+};
+
+const getCogClass = (level) => {
+  const map = {
+    C1: "cog-c1",
+    C2: "cog-c2",
+    C3: "cog-c3",
+    C4: "cog-c4",
+    C5: "cog-c5",
+    C6: "cog-c6",
+  };
+  return map[level] || "cog-c1";
+};
+
+
+export const createReportSummaryTemplate = (data) => {
+  const { summary, top_3_students, cognitive_breakdown } = data;
+
+  // Render Top 3 List
+  const top3List =
+    top_3_students.length > 0
+      ? top_3_students
+          .map(
+            (s, idx) => `
+        <div class="student-mini-card">
+            <div class="st-left">
+                <div class="rank-badge rank-${idx + 1} me-3">${idx + 1}</div>
+                <div>
+                    <div class="fw-bold">${s.nama}</div>
+                    <div class="text-xs text-secondary">${
+                      s.nomer_induk || "-"
+                    }</div>
+                </div>
+            </div>
+            <div class="st-score-badge text-success">${s.true_score}</div>
+        </div>
+      `
+          )
+          .join("")
+      : '<div class="empty-state py-4"><p class="text-sm">Belum ada data siswa.</p></div>';
+
+  // Render Cognitive Breakdown (Grid Badges)
+  const cogGrid = cognitive_breakdown
+    .map(
+      (cog) => `
+    <div class="cog-stat-box">
+        <div class="cog-circle ${getCogClass(cog.level)}">${cog.level}</div>
+        <div class="cog-val">${cog.success_ratio}%</div>
+        <div class="cog-label">Benar</div>
+    </div>
+  `
+    )
+    .join("");
+
+  return `
+  <div class="report-summary-grid">
+    <div class="summary-cards-row mb-4">
+        <div class="stat-card-sm blue">
+            <div class="icon"><i class="bi bi-trophy"></i></div>
+            <div><div class="val">${
+              summary.avg_true_score
+            }</div><div class="lbl">Rata-rata Skor</div></div>
+        </div>
+        <div class="stat-card-sm green">
+            <div class="icon"><i class="bi bi-check-circle"></i></div>
+            <div><div class="val">${
+              summary.avg_success_ratio
+            }%</div><div class="lbl">Rata-rata Benar</div></div>
+        </div>
+        <div class="stat-card-sm orange">
+            <div class="icon"><i class="bi bi-stopwatch"></i></div>
+            <div><div class="val">${(summary.avg_time_seconds / 60).toFixed(
+              1
+            )}m</div><div class="lbl">Rata-rata Waktu</div></div>
+        </div>
+    </div>
+
+    <div class="grid-2-col mb-4">
+        <div class="card-box">
+            <h4 class="card-title"><i class="bi bi-award text-warning"></i> Peringkat Teratas</h4>
+            <div class="rank-list-container">${top3List}</div>
+        </div>
+        <div class="card-box">
+            <h4 class="card-title"><i class="bi bi-diagram-3 text-info"></i> Analisis Kognitif</h4>
+            <div class="cog-analysis-grid">${cogGrid}</div>
+        </div>
+    </div>
+  </div>
+  `;
+};
+
+export const createQuestionAnalysisListTemplate = (questions) => {
+  if (questions.length === 0)
+    return '<div class="empty-state"><p>Belum ada data soal.</p></div>';
+
+  return `
+  <div class="questions-analysis-list">
+    ${questions
+      .map((q, idx) => {
+        // Menghitung Total Jawaban utk Persentase
+        const totalAttempts = q.stats_attempts || 1;
+
+        // Render Opsi A-E dengan Distribution Bar
+        const optionsRender = Object.keys(q.options)
+          .map((key) => {
+            const isCorrect = key === q.correct_answer;
+            const count = q.distribution[key] || 0;
+            const percentage = Math.round((count / totalAttempts) * 100);
+
+            return `
+            <div class="dist-row ${isCorrect ? "is-correct" : ""}">
+                <div class="dist-bar-bg" style="width: ${percentage}%"></div>
+                <div class="dist-content">
+                    <div class="d-flex align-items-center flex-1">
+                        <span class="opt-key">${key}</span>
+                        <span class="opt-text">${q.options[key]}</span>
+                    </div>
+                    <div class="dist-stat">
+                        ${count} Siswa <small class="text-muted">(${percentage}%)</small>
+                        ${
+                          isCorrect
+                            ? '<i class="bi bi-check-circle-fill text-success ms-2"></i>'
+                            : ""
+                        }
+                    </div>
+                </div>
+            </div>
+            `;
+          })
+          .join("");
+
+        return `
+        <div class="qa-card">
+            <div class="qa-header">
+                <div class="qa-meta-group">
+                    <div class="qa-number">${idx + 1}</div>
+                    <span class="badge badge-cog ${getCogClass(
+                      q.master_cog
+                    )}">${q.master_cog}</span>
+                    <span class="badge badge-outline">Level ${
+                      q.master_diff
+                    }</span>
+                    <span class="badge badge-secondary bg-light text-dark border">${
+                      q.topic || "Umum"
+                    }</span>
+                </div>
+                <div class="qa-stat text-end">
+                    <div class="text-xs text-secondary">Tingkat Keberhasilan</div>
+                    <div class="fw-bold text-success fs-5">${
+                      q.success_ratio
+                    }%</div>
+                </div>
+            </div>
+            <div class="qa-body">
+                <div class="qa-question-text">${q.text_preview}</div>
+                <div class="dist-grid">
+                    ${optionsRender}
+                </div>
+            </div>
+        </div>
+        `;
+      })
+      .join("")}
+  </div>
+  `;
+};
+
+export const createStudentListTemplate = (students) => {
+  if (students.length === 0)
+    return '<div class="empty-state"><p>Belum ada siswa yang bergabung.</p></div>';
+
+  return `
+  <div class="students-grid-wrapper">
+    ${students
+      .map(
+        (student) => `
+      <div class="student-card">
+        <div class="st-header">
+            <div class="avatar-circle">${student.nama.charAt(0)}</div>
+            <div class="st-info">
+                <h5 class="st-name text-truncate" title="${student.nama}">${
+          student.nama
+        }</h5>
+                <div class="st-nis">${student.nomer_induk || "-"}</div>
+            </div>
+            <div class="st-status">
+                <span class="badge ${
+                  student.status === "Selesai"
+                    ? "badge-success"
+                    : "badge-warning"
+                }">
+                    ${student.status}
+                </span>
+            </div>
+        </div>
+        
+        <div class="st-body">
+            <div class="st-stat-row">
+                <div class="st-stat-item">
+                    <span class="val">${student.true_score}</span>
+                    <span class="lbl">Skor</span>
+                </div>
+                <div class="st-stat-item">
+                    <span class="val">${student.stats.success_ratio}%</span>
+                    <span class="lbl">Akurasi</span>
+                </div>
+                <div class="st-stat-item">
+                    <span class="val">${(
+                      student.stats.avg_time_seconds / 60
+                    ).toFixed(0)}m</span>
+                    <span class="lbl">Waktu</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="st-footer">
+            <button class="btn-action-sm btn-view-detail" data-id="${
+              student.student_id
+            }">
+                <i class="bi bi-eye"></i> Detail
+            </button>
+            <button class="btn-action-sm btn-kick-student text-danger" data-id="${
+              student.student_id
+            }" title="Keluarkan Siswa">
+                <i class="bi bi-box-arrow-right"></i> Kick
+            </button>
+        </div>
+      </div>
+    `
+      )
+      .join("")}
+  </div>
+  `;
+};

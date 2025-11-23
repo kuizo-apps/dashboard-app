@@ -2,14 +2,12 @@
   --primary-color: #0d6efd;
   --primary-hover: #0b5ed7;
   --secondary-color: #6c757d;
-  --background-color: #f3f4f6; /* Sedikit abu untuk background halaman */
+  --background-color: #f3f4f6;
   --surface-color: #ffffff;
   --text-primary: #212529;
   --text-secondary: #6c757d;
   --border-color: #dee2e6;
   --font-family: "Poppins", sans-serif;
-
-  /* Semantic Colors */
   --success-color: #198754;
   --warning-color: #ffc107;
   --danger-color: #dc3545;
@@ -30,8 +28,8 @@ body {
   line-height: 1.5;
 }
 
-/* =========================================
-   1. AUTH & GLOBAL PAGES
+/* ========================================= 
+   1. auth & global pages
    ========================================= */
 
 .login-page-container {
@@ -62,38 +60,10 @@ body {
   font-weight: 600;
   margin-bottom: 8px;
 }
+
 .login-header p {
   color: var(--text-secondary);
   font-size: 14px;
-}
-
-.form-group {
-  margin-bottom: 20px;
-}
-.form-group label {
-  display: block;
-  margin-bottom: 8px;
-  font-weight: 500;
-  font-size: 14px;
-}
-
-.input-wrapper {
-  position: relative;
-}
-.input-wrapper input {
-  width: 100%;
-  padding: 12px 16px;
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  font-size: 16px;
-  transition: border-color 0.2s;
-  font-family: inherit;
-}
-
-.input-wrapper input:focus {
-  outline: none;
-  border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.25);
 }
 
 .toggle-password-btn {
@@ -124,9 +94,11 @@ body {
   align-items: center;
   gap: 8px;
 }
+
 .submit-btn:hover:not(:disabled) {
   background-color: var(--primary-hover);
 }
+
 .submit-btn:disabled {
   background-color: #a0c7ff;
   cursor: not-allowed;
@@ -158,8 +130,8 @@ body {
   transition: background-color 0.2s;
 }
 
-/* =========================================
-   2. DASHBOARD LAYOUT (Sidebar & Shell)
+/* ========================================= 
+   2. dashboard layout (sidebar & shell)
    ========================================= */
 
 .dashboard-container {
@@ -183,6 +155,7 @@ body {
   padding: 24px;
   border-bottom: 1px solid var(--border-color);
 }
+
 .logo-area {
   display: flex;
   align-items: center;
@@ -191,6 +164,7 @@ body {
   font-weight: 700;
   color: var(--primary-color);
 }
+
 .sidebar-logo {
   width: 28px;
   height: 28px;
@@ -202,12 +176,14 @@ body {
   padding: 20px 16px;
   overflow-y: auto;
 }
+
 .nav-list {
   list-style: none;
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
+
 .nav-section-label {
   font-size: 0.75rem;
   text-transform: uppercase;
@@ -216,6 +192,7 @@ body {
   font-weight: 600;
   letter-spacing: 0.5px;
 }
+
 .nav-link {
   display: flex;
   align-items: center;
@@ -231,20 +208,25 @@ body {
   cursor: pointer;
   transition: all 0.2s;
 }
+
 .nav-link:hover {
   background-color: #f0f7ff;
   color: var(--primary-color);
 }
+
 .nav-link.active {
   background-color: var(--primary-color);
   color: white;
 }
+
 .nav-spacer {
   flex: 1;
 }
+
 .logout-link {
   color: var(--danger-color);
 }
+
 .logout-link:hover {
   background-color: #fff5f5;
   color: var(--danger-color);
@@ -264,7 +246,7 @@ body {
   border-bottom: 1px solid var(--border-color);
   display: flex;
   align-items: center;
-  justify-content: flex-end; /* User profile kanan */
+  justify-content: flex-end;
   padding: 0 30px;
 }
 
@@ -300,7 +282,6 @@ body {
   width: 100%;
 }
 
-/* Overview Banner */
 .welcome-banner {
   background: linear-gradient(
     135deg,
@@ -331,11 +312,11 @@ body {
   display: block;
 }
 
-/* =========================================
-    3. BANK SOAL (QUESTIONS PAGE) STYLES
+/* ========================================= 
+   3. bank soal (questions page) styles
    ========================================= */
 
-/* --- Statistics Cards --- */
+/* statistics cards */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -353,12 +334,11 @@ body {
   display: flex;
   align-items: center;
   gap: 16px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .stat-card-alt:hover {
   transform: translateY(-2px);
-  /* tambah animasi supaya tidak kaku */
-  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .stat-icon {
@@ -394,7 +374,7 @@ body {
   margin-left: 5px;
 }
 
-/* --- Toolbar & Filtering --- */
+/* toolbar & filtering */
 .question-toolbar-container {
   background: var(--surface-color);
   padding: 20px 20px 0 20px;
@@ -418,7 +398,6 @@ body {
   gap: 10px;
 }
 
-/* Search */
 .search-wrapper {
   flex: 1;
   position: relative;
@@ -450,7 +429,6 @@ body {
   outline: none;
 }
 
-/* Filter Group */
 .btn-filter-trigger {
   height: 48px;
   padding: 0 20px;
@@ -465,6 +443,7 @@ body {
   cursor: pointer;
   transition: all 0.2s;
 }
+
 .btn-filter-trigger:hover {
   border-color: var(--primary-color);
   color: var(--primary-color);
@@ -494,7 +473,6 @@ body {
   outline: none;
 }
 
-/* Button Primary (Add Question) */
 .btn-primary {
   background-color: var(--primary-color);
   color: white;
@@ -515,7 +493,7 @@ body {
   background-color: var(--primary-hover);
 }
 
-/* Tabs */
+/* tabs */
 .tabs-container {
   display: flex;
   gap: 20px;
@@ -546,11 +524,11 @@ body {
   border-bottom-color: var(--primary-color);
 }
 
-/* --- Question Card --- */
+/* question card */
 .questions-list-wrapper {
   display: flex;
   flex-direction: column;
-  gap: 20px; /* Jarak antar kartu */
+  gap: 20px;
 }
 
 .question-card {
@@ -560,6 +538,7 @@ body {
   overflow: hidden;
   transition: box-shadow 0.2s, border-color 0.2s;
 }
+
 .question-card:hover {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
 }
@@ -607,7 +586,6 @@ body {
   gap: 10px;
 }
 
-/* Card Body */
 .q-card-body {
   padding: 24px;
   display: flex;
@@ -633,7 +611,14 @@ body {
   border: 1px solid var(--border-color);
 }
 
-/* Options Grid */
+.q-image-content {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* options grid */
 .q-options-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -689,26 +674,25 @@ body {
   overflow: hidden;
 }
 
-.opt-footer {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 4px;
-  justify-content: flex-end;
-  padding-top: 8px;
-  margin-top: auto;
-  border-top: 1px dashed #d0d0d0;
-  font-size: 0.75rem;
-  color: #888;
-}
-
 .opt-stat-bar .count {
   font-size: 0.7rem;
   color: #999;
   white-space: nowrap;
 }
 
-/* Sidebar Statistik (Kanan Soal) */
+.opt-footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  justify-content: flex-end;
+  padding-top: 8px;
+  border-top: 1px dashed #d0d0d0;
+  font-size: 0.75rem;
+  color: #888;
+}
+
+/* sidebar statistik (kanan soal) */
 .q-stats-sidebar {
   width: 100px;
   border-left: 1px solid #f0f0f0;
@@ -745,7 +729,7 @@ body {
   align-items: center;
 }
 
-/* Verification Status Styling */
+/* verification status styling */
 .verification-status {
   display: flex;
   align-items: center;
@@ -770,7 +754,7 @@ body {
   color: var(--primary-color) !important;
 }
 
-/* Action Buttons Group */
+/* action buttons group */
 .action-buttons {
   display: flex;
   gap: 10px;
@@ -824,7 +808,7 @@ body {
   border-color: var(--danger-color);
 }
 
-/* --- Utilities & Badges --- */
+/* utilities & badges */
 .badge {
   padding: 5px 10px;
   border-radius: 6px;
@@ -832,17 +816,22 @@ body {
   font-weight: 600;
   text-transform: uppercase;
   color: white;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  line-height: 1;
 }
 
 .badge-outline {
   background: transparent;
   border: 1px solid var(--border-color);
-  color: var(--text-secondary);
+  color: var(--text-secondary) !important;
 }
 
-/* Kognitif Colors */
 .badge-secondary {
-  background-color: var(--secondary-color);
+  background-color: var(--secondary-color) !important;
+  color: white !important;
+  border: 1px solid #545b62;
 }
 
 .badge-primary {
@@ -855,8 +844,9 @@ body {
 }
 
 .badge-warning {
-  background-color: var(--warning-color);
-  color: #000;
+  background-color: #ffc107 !important;
+  color: #212529 !important;
+  border: 1px solid #e0a800;
 }
 
 .badge-orange {
@@ -865,6 +855,16 @@ body {
 
 .badge-danger {
   background-color: var(--danger-color);
+}
+
+.badge-success {
+  background-color: #198754 !important;
+  color: white !important;
+  border: 1px solid #146c43;
+}
+
+.badge-success i {
+  animation: pulse-animation 2s infinite;
 }
 
 .badge-purple-light {
@@ -887,18 +887,18 @@ body {
   vertical-align: middle;
 }
 
+.text-truncate-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 .text-muted {
   color: #adb5bd !important;
 }
 
-.q-image-content {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
-/* Empty State / Loader */
+/* empty state / loader */
 .empty-state {
   text-align: center;
   padding: 20px;
@@ -910,6 +910,7 @@ body {
   justify-content: center;
 }
 
+/* filter modal */
 .filter-modal-overlay {
   position: fixed;
   top: 0;
@@ -955,11 +956,13 @@ body {
   justify-content: space-between;
   align-items: center;
 }
+
 .filter-header h3 {
   font-size: 1.1rem;
   margin: 0;
   font-weight: 600;
 }
+
 .btn-close-modal {
   background: none;
   border: none;
@@ -977,6 +980,7 @@ body {
 .filter-section {
   margin-bottom: 24px;
 }
+
 .filter-section label {
   display: block;
   font-size: 0.9rem;
@@ -995,7 +999,7 @@ body {
   padding: 8px 16px;
   border: 1px solid var(--border-color);
   background: #f8f9fa;
-  border-radius: 20px; /* Pill shape */
+  border-radius: 20px;
   font-size: 0.85rem;
   color: var(--text-secondary);
   cursor: pointer;
@@ -1045,7 +1049,15 @@ body {
   background: var(--primary-hover);
 }
 
-/* --- Add Question Form Styles --- */
+/* ========================================= 
+   4. add & edit question form styles
+   ========================================= */
+
+.question-form {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
 .content-card {
   background: white;
   border-radius: 12px;
@@ -1055,7 +1067,12 @@ body {
 }
 
 .form-section {
-  margin-bottom: 40px;
+  background: #fff;
+  padding: 32px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  margin-bottom: 32px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
   padding-bottom: 20px;
   border-bottom: 1px dashed #e0e0e0;
 }
@@ -1065,20 +1082,22 @@ body {
 }
 
 .section-title {
-  font-size: 1.1rem;
+  font-size: 1.25rem;
   font-weight: 600;
   color: var(--primary-color);
-  margin-bottom: 20px;
+  margin-bottom: 24px;
   display: flex;
   align-items: center;
   gap: 10px;
+  border-bottom: 2px solid #f3f4f6;
+  padding-bottom: 16px;
 }
 
 .row-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  margin-bottom: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
 }
 
 .form-group {
@@ -1087,27 +1106,58 @@ body {
 
 .form-group label {
   display: block;
-  font-weight: 500;
-  margin-bottom: 8px;
-  color: #333;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #374151;
   font-size: 0.9rem;
 }
 
-.form-control {
+.input-wrapper {
+  position: relative;
+}
+
+.input-wrapper input,
+.form-control,
+.form-control-modal {
   width: 100%;
-  padding: 10px 12px;
-  border: 1px solid #ced4da;
+  padding: 12px 16px;
+  border: 1px solid var(--border-color);
   border-radius: 6px;
   font-size: 0.95rem;
   transition: border-color 0.2s;
+  font-family: inherit;
+  background-color: #fff;
 }
 
-.form-control:focus {
-  border-color: var(--primary-color);
+.input-wrapper input:focus,
+.form-control:focus,
+.form-control-modal:focus {
   outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
 }
 
-/* Image Tabs */
+.form-control {
+  height: 48px;
+  padding: 10px 16px;
+}
+
+.form-control-modal {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background-color: #fdfdfd;
+}
+
+select.form-control {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 16px 12px;
+  padding-right: 40px;
+}
+
+/* image tabs */
 .image-tabs {
   display: flex;
   gap: 10px;
@@ -1163,7 +1213,7 @@ body {
   justify-content: center;
 }
 
-/* Options Grid */
+/* options grid */
 .options-grid {
   display: grid;
   gap: 15px;
@@ -1173,6 +1223,28 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
+  background: #f9fafb;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  transition: border-color 0.2s;
+}
+
+.option-input-group:focus-within {
+  border-color: var(--primary-color);
+  background: #fff;
+}
+
+.option-input-group input {
+  border: none;
+  background: transparent;
+  padding: 0;
+  height: auto;
+  box-shadow: none;
+}
+
+.option-input-group input:focus {
+  box-shadow: none;
 }
 
 .opt-badge {
@@ -1193,7 +1265,7 @@ body {
   background-color: #f8fffb;
 }
 
-/* Actions */
+/* form actions */
 .form-actions {
   display: flex;
   justify-content: flex-end;
@@ -1233,19 +1305,31 @@ body {
   align-items: center;
 }
 
-/* Quill Editor Custom */
+.flex-1 {
+  flex: 1;
+}
+
+.form-row-modal {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+/* quill editor custom */
 .ql-toolbar {
   border-radius: 6px 6px 0 0;
 }
+
 .ql-container {
   border-radius: 0 0 6px 6px;
   font-family: inherit;
   font-size: 1rem;
 }
 
-/* === MODAL & OVERLAYS === */
+/* ========================================= 
+   5. modal & overlays
+   ========================================= */
 
-/* Overlay Dasar */
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -1261,14 +1345,14 @@ body {
   animation: fadeIn 0.2s ease;
 }
 
-/* Fullscreen Loader (Khusus AI) */
+/* fullscreen loader (khusus ai) */
 .fullscreen-loader {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100vh;
-  background: rgba(0, 0, 0, 0.85); /* Lebih gelap */
+  background: rgba(0, 0, 0, 0.85);
   z-index: 9999;
   display: flex;
   justify-content: center;
@@ -1283,7 +1367,7 @@ body {
   align-items: center;
 }
 
-/* Modal Content Sizes */
+/* modal content sizes */
 .modal-content-sm {
   background: white;
   padding: 20px;
@@ -1312,7 +1396,7 @@ body {
   margin-bottom: 15px;
 }
 
-/* Augment Level Grid */
+/* augment level grid */
 .level-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1409,109 +1493,10 @@ body {
   color: white;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-/* Add Question */
-.question-form {
-  max-width: 900px;
-  margin: 0 auto;
-}
-
-.form-section {
-  background: #fff;
-  padding: 32px;
-  border-radius: 12px;
-  border: 1px solid #e5e7eb;
-  margin-bottom: 32px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-}
-
-.section-title {
-  font-size: 1.25rem;
-  border-bottom: 2px solid #f3f4f6;
-  padding-bottom: 16px;
-  margin-bottom: 24px;
-}
-
-.row-grid {
-  display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(300px, 1fr)
-  ); /* Responsive Grid */
-  gap: 24px; /* Jarak antar kolom lebih lega */
-  margin-bottom: 24px;
-}
-
-.form-group label {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #374151;
-  margin-bottom: 10px;
-}
-
-.form-control {
-  height: 48px;
-  padding: 10px 16px;
-  border: 1px solid #d1d5db;
-  border-radius: 8px;
-  font-size: 0.95rem;
-  width: 100%;
-  background-color: #fff;
-  transition: all 0.2s;
-}
-
-.form-control:focus {
-  border-color: var(--primary-color);
-  box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1);
-  outline: none;
-}
-
-select.form-control {
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
-  background-repeat: no-repeat;
-  background-position: right 1rem center; /* Geser icon ke kiri sedikit (1rem dari kanan) */
-  background-size: 16px 12px;
-  padding-right: 40px;
-}
-
-.option-input-group {
-  background: #f9fafb;
-  padding: 12px;
-  border-radius: 8px;
-  border: 1px solid #e5e7eb;
-  transition: border-color 0.2s;
-}
-
-.option-input-group:focus-within {
-  border-color: var(--primary-color);
-  background: #fff;
-}
-
-.option-input-group input {
-  border: none;
-  background: transparent;
-  padding: 0;
-  height: auto;
-  box-shadow: none;
-}
-.option-input-group input:focus {
-  box-shadow: none;
-}
-
-/* =========================================
-   4. ROOM MANAGEMENT STYLES (REFINED)
+/* ========================================= 
+   6. room management styles
    ========================================= */
 
-/* Toolbar Room */
 .room-toolbar-container {
   display: flex;
   justify-content: space-between;
@@ -1525,18 +1510,29 @@ select.form-control {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
 }
 
-/* Room Grid Layout */
+/* room grid layout */
 .rooms-grid-wrapper {
   display: grid;
-  grid-template-columns: repeat(
-    auto-fill,
-    minmax(320px, 1fr)
-  ); /* Sedikit lebih lebar */
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 24px;
   padding-bottom: 40px;
+  min-height: 300px;
 }
 
-/* Room Card Container */
+.rooms-grid-wrapper:has(.empty-state) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.flex-center-important {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+/* room card container */
 .room-card {
   background: var(--surface-color);
   border: 1px solid var(--border-color);
@@ -1547,22 +1543,15 @@ select.form-control {
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-/* 1. HOVER RINGAN (Light Hover) */
 .room-card:hover {
-  transform: translateY(-1px); /* Naik sedikit saja */
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); /* Bayangan lembut */
-  border-color: #b0c4de; /* Border sedikit lebih gelap/biru */
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  border-color: #b0c4de;
 }
 
-/* Header */
+/* room header */
 .room-header {
   padding: 20px 20px 10px;
-}
-
-.flex-between {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
 }
 
 .room-date {
@@ -1588,7 +1577,7 @@ select.form-control {
   text-overflow: ellipsis;
 }
 
-/* Subtitle (Subject & Mechanism) */
+/* room subtitle (subject & mechanism) */
 .room-meta-subtitle {
   font-size: 0.85rem;
   color: var(--text-secondary);
@@ -1602,16 +1591,16 @@ select.form-control {
   color: #dee2e6;
 }
 
-/* Body */
+/* room body */
 .room-body {
   padding: 10px 20px 20px;
   flex: 1;
 }
 
-/* Keypass Box */
+/* keypass box */
 .keypass-box {
   background: #f8f9fa;
-  border: 1px dashed #ced4da; /* Border dashed lebih tipis */
+  border: 1px dashed #ced4da;
   border-radius: 10px;
   padding: 12px;
   text-align: center;
@@ -1648,10 +1637,10 @@ select.form-control {
   color: var(--primary-color);
 }
 
-/* 2. FLEX ROW INFO (Sejajar) */
+/* room info row (sejajar) */
 .room-info-row {
   display: flex;
-  justify-content: space-between; /* Kiri Kanan */
+  justify-content: space-between;
   gap: 10px;
   margin-top: 10px;
 }
@@ -1675,11 +1664,11 @@ select.form-control {
   font-size: 1rem;
 }
 
-/* Footer */
+/* room footer */
 .room-footer {
   padding: 15px 20px;
-  border-top: 1px solid #f0f0f0; /* Divider sangat tipis */
-  background-color: #fff; /* Putih menyatu */
+  border-top: 1px solid #f0f0f0;
+  background-color: #fff;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1704,62 +1693,418 @@ select.form-control {
   border: 1px solid var(--border-color);
   color: var(--text-secondary);
 }
+
 .btn-room-action.btn-outline:hover {
   border-color: var(--primary-color);
   color: var(--primary-color);
   background-color: #f8fbff;
 }
 
-/* 3. HOVER DELETE SUBTLE (Warna halus) */
 .btn-room-action.btn-delete-room {
-  background: #fff; /* Awalnya putih */
-  color: #dc3545; /* Ikon Merah */
+  background: #fff;
+  color: #dc3545;
   padding: 8px 12px;
-  border: 1px solid #ffecec; /* Border merah sangat muda */
+  border: 1px solid #ffecec;
 }
 
 .btn-room-action.btn-delete-room:hover {
-  background: #fff5f5; /* Merah sangat muda (Tint) */
+  background: #fff5f5;
   border-color: #ffc9c9;
-  color: #c82333; /* Merah sedikit lebih gelap */
+  color: #c82333;
 }
 
-.badge {
-  display: inline-flex;
+/* ========================================= 
+   7. room detail page
+   ========================================= */
+
+.card-box {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.room-title-lg {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.room-meta-row {
+  display: flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 10px;
-  border-radius: 20px;
-  font-size: 0.75rem;
+  gap: 8px;
+  font-size: 0.95rem;
+}
+
+.header-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.stat-box label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.stat-box .stat-val {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.stat-box .stat-val small {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.keypass-lg {
+  font-family: monospace;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  color: var(--primary-color);
+}
+
+/* tabs navigation */
+.room-tabs-container {
+  display: flex;
+  gap: 20px;
+  border-bottom: 2px solid #eee;
+}
+
+.tab-link {
+  background: none;
+  border: none;
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.2s;
+}
+
+.tab-link:hover {
+  color: var(--primary-color);
+}
+
+.tab-link.active {
+  color: var(--primary-color);
+  border-bottom-color: var(--primary-color);
   font-weight: 600;
+}
+
+/* report summary */
+.summary-cards-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.stat-card-sm {
+  background: white;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.stat-card-sm .icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.stat-card-sm.blue .icon {
+  background: #e7f1ff;
+  color: var(--primary-color);
+}
+
+.stat-card-sm.green .icon {
+  background: #d1e7dd;
+  color: #198754;
+}
+
+.stat-card-sm.orange .icon {
+  background: #fff3cd;
+  color: #ffc107;
+}
+
+.stat-card-sm .val {
+  font-size: 1.5rem;
+  font-weight: 700;
   line-height: 1;
-  color: white; /* Default text putih */
 }
 
-/* Status: Persiapan (Kuning) */
-.badge-warning {
-  background-color: #ffc107 !important;
-  color: #212529 !important; /* Text hitam agar kontras dengan kuning */
-  border: 1px solid #e0a800;
+.stat-card-sm .lbl {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
 }
 
-/* Status: Berlangsung (Hijau/Primary) */
-.badge-success {
-  background-color: #198754 !important; /* Hijau Bootstrap */
-  color: white !important;
-  border: 1px solid #146c43;
+.grid-2-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
 }
 
-/* Status: Selesai/Berakhir (Abu-abu) */
-.badge-secondary {
-  background-color: #6c757d !important;
-  color: white !important;
-  border: 1px solid #545b62;
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
 }
 
-/* Animasi Berdenyut untuk "Sedang Berlangsung" (Opsional - Biar keren) */
-.badge-success i {
-  animation: pulse-animation 2s infinite;
+/* rank list */
+.rank-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed #eee;
+}
+
+.rank-badge {
+  width: 30px;
+  height: 30px;
+  background: #f8f9fa;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #555;
+}
+
+.rank-1 .rank-badge {
+  background: #ffd700;
+  color: #fff;
+}
+
+.rank-2 .rank-badge {
+  background: #c0c0c0;
+  color: #fff;
+}
+
+.rank-3 .rank-badge {
+  background: #cd7f32;
+  color: #fff;
+}
+
+.rank-info {
+  flex: 1;
+}
+
+.rank-score {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* cognitive bars */
+.cog-row {
+  margin-bottom: 12px;
+}
+
+.progress.h-2 {
+  height: 8px;
+  background: #eee;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* question analysis list */
+.questions-analysis-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.question-analysis-card {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.qa-header {
+  background: #fcfcfc;
+  padding: 10px 15px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qa-badge {
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.qa-body {
+  padding: 15px;
+}
+
+.qa-text {
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.qa-answer-key {
+  font-size: 0.85rem;
+  color: #666;
+  background: #f9f9f9;
+  padding: 8px;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+/* student grid */
+.students-grid-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.student-card {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+
+.student-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.st-header {
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.avatar-circle {
+  width: 40px;
+  height: 40px;
+  background: #e7f1ff;
+  color: var(--primary-color);
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.st-info {
+  flex: 1;
+  overflow: hidden;
+}
+
+.st-name {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.st-nis {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.st-body {
+  padding: 15px;
+  background: #fdfdfd;
+  flex: 1;
+}
+
+.st-stat-row {
+  display: flex;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.st-stat-item .val {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.st-stat-item .lbl {
+  font-size: 0.7rem;
+  color: #999;
+  text-transform: uppercase;
+}
+
+.st-footer {
+  padding: 10px 15px;
+  border-top: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  background: white;
+}
+
+.btn-action-sm {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  border: 1px solid #eee;
+  background: white;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-action-sm:hover {
+  background: #f8f9fa;
+  border-color: #ddd;
+}
+
+.btn-kick-student:hover {
+  background: #fff5f5;
+  color: #dc3545;
+  border-color: #ffc9c9;
+}
+
+/* ========================================= 
+   8. animations
+   ========================================= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes pulse-animation {
@@ -1774,30 +2119,245 @@ select.form-control {
   }
 }
 
-.form-control-modal {
-  width: 100%;
-  padding: 12px 16px;
+/* =========================================
+   REPORT & ANALYTICS STYLES (NEW)
+   ========================================= */
+
+/* --- 1. Cognitive Level Badges (Warna Spesifik) --- */
+.badge-cog {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+}
+.cog-c1 {
+  background-color: #e2e3e5;
+  color: #41464b;
+  border: 1px solid #d3d6d8;
+} /* Abu */
+.cog-c2 {
+  background-color: #cfe2ff;
+  color: #084298;
+  border: 1px solid #b6d4fe;
+} /* Biru Muda */
+.cog-c3 {
+  background-color: #d1e7dd;
+  color: #0f5132;
+  border: 1px solid #badbcc;
+} /* Hijau Muda */
+.cog-c4 {
+  background-color: #fff3cd;
+  color: #664d03;
+  border: 1px solid #ffecb5;
+} /* Kuning */
+.cog-c5 {
+  background-color: #ffecb5;
+  color: #664d03;
+  border: 1px solid #ffdf7e;
+} /* Orange Muda */
+.cog-c6 {
+  background-color: #f8d7da;
+  color: #842029;
+  border: 1px solid #f5c2c7;
+} /* Merah */
+
+/* --- 2. Question Analysis Card (Optimized) --- */
+.qa-card {
+  background: white;
   border: 1px solid var(--border-color);
-  border-radius: 10px;
-  font-size: 0.95rem;
-  background-color: #fdfdfd;
-  font-family: var(--font-family);
-  outline: none;
-  transition: border-color 0.2s;
-}
-
-.form-control-modal:focus {
-  border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
-  background-color: #fff;
-}
-
-.form-row-modal {
-  display: flex;
-  gap: 16px;
+  border-radius: 12px;
+  overflow: hidden;
   margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+  transition: box-shadow 0.2s;
+}
+.qa-card:hover {
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.06);
 }
 
-.flex-1 {
+.qa-header {
+  background: #fcfcfc;
+  padding: 12px 20px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.qa-meta-group {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.qa-number {
+  font-weight: 700;
+  color: var(--primary-color);
+  background: #e7f1ff;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+
+.qa-body {
+  padding: 20px;
+}
+.qa-question-text {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+/* --- 3. Distribution Bars (Visualisasi Jawaban) --- */
+.dist-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dist-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  background: #fff;
+  position: relative; /* Untuk absolute bar background */
+  overflow: hidden;
+}
+
+/* Highlight Jawaban Benar */
+.dist-row.is-correct {
+  border-color: #badbcc;
+  background-color: #f3fbf7;
+}
+.dist-row.is-correct .opt-key {
+  color: #0f5132;
+  background: #d1e7dd;
+}
+
+/* Background Bar Chart */
+.dist-bar-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  background-color: rgba(13, 110, 253, 0.08); /* Biru transparan */
+  z-index: 0;
+  transition: width 0.5s ease;
+}
+.dist-row.is-correct .dist-bar-bg {
+  background-color: rgba(25, 135, 84, 0.15); /* Hijau transparan */
+}
+
+/* Konten Row (Supaya di atas bar background) */
+.dist-content {
+  position: relative;
+  z-index: 1;
   flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.opt-key {
+  font-weight: 700;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background: #eee;
+  color: #666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  margin-right: 10px;
+}
+
+.opt-text {
+  font-size: 0.9rem;
+  color: #333;
+  flex: 1;
+}
+.dist-stat {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* --- 4. Summary Widget Styles --- */
+.cog-analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+.cog-stat-box {
+  border: 1px solid #eee;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+}
+.cog-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 8px;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+.cog-val {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.cog-label {
+  font-size: 0.75rem;
+  color: #888;
+}
+
+/* --- 5. Student List Table/Card Hybrid --- */
+.student-mini-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+.student-mini-card:last-child {
+  border-bottom: none;
+}
+.st-avatar-sm {
+  width: 32px;
+  height: 32px;
+  background: #e9ecef;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: #555;
+  margin-right: 10px;
+}
+.st-left {
+  display: flex;
+  align-items: center;
+}
+.st-score-badge {
+  background: #f8f9fa;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: 1px solid #eee;
 }
